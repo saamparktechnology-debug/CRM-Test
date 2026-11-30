@@ -62,4 +62,7 @@ router.use('/expenses', require('./expenseRoutes'));
 // Dynamic Master Data (Super Admin)
 router.use('/masters', require('./masterRoutes'));
 
+// WhatsApp Panel SSO (Super Admin & permitted Admin)
+router.use('/whatsapp-panel', require('./whatsappPanelRoutes'));
+
 module.exports = router;
