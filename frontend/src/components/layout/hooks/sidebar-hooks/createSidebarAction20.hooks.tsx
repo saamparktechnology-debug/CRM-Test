@@ -92,6 +92,12 @@ export function createSidebarAction20(getCtrl: () => any) {
         return u.role === "Super Admin" || u.role === "Admin";
       }
 
+      if (name === "WhatsApp Panel") {
+        if (u.role === "Super Admin") return true;
+        if (u.role === "Admin") return isModuleAllowed(u, "WhatsApp Panel");
+        return false;
+      }
+
       const targetModule = NAV_TO_MODULE_MAP[name] || name;
 
       const isGroupLevel =

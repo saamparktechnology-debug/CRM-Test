@@ -406,6 +406,9 @@ export const usePermissionStore = create<PermissionState>()(
 
         const normRole = normalizeRole(user.role)
         if (normRole === 'Super Admin') return true
+        if (mKey === 'whatsapp panel' || mKey === 'whatsapp-panel') {
+          if (normRole !== 'Admin') return false
+        }
 
         const state = get()
         const userIdStr = String(user.id)
@@ -646,6 +649,10 @@ export const usePermissionStore = create<PermissionState>()(
         if (!user) return false
         const normRole = normalizeRole(user.role)
         if (normRole === 'Super Admin') return true
+        const modNorm = String(moduleName || '').toLowerCase().trim()
+        if (modNorm === 'whatsapp panel' || modNorm === 'whatsapp-panel') {
+          if (normRole !== 'Admin') return false
+        }
 
         const actions = get().getUserModuleActions(user, moduleName)
         if (!actions.view) return false

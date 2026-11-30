@@ -244,6 +244,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { name: "Events", href: "/feature/events", icon: Calendar },
   { name: "Notes", href: "/feature/notes", icon: Book },
   { name: "Messages", href: "/feature/messages", icon: MessageSquare },
+  { name: "WhatsApp Panel", href: "/feature/whatsapp-panel", icon: MessageCircle },
   { name: "Files", href: "/feature/files", icon: Folder },
   { name: "Expenses", href: "/feature/expenses", icon: Calculator },
   { name: "Reports", href: "/feature/reports", icon: BarChart3 },

@@ -713,6 +713,7 @@ export function Sidebar() {
     Support: "Tickets",
     Tickets: "Tickets",
     "Knowledge Base": "Knowledge base",
+    "WhatsApp Panel": "WhatsApp Panel",
     Files: "Files",
     Expenses: "Expenses",
     Reports: "Reports",
@@ -735,6 +736,7 @@ export function Sidebar() {
     "Permissions",
     "Departments",
     "Teams",
+    "WhatsApp Panel",
     "Activity Logs",
   ]);
 

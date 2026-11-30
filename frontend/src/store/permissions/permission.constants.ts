@@ -31,6 +31,7 @@ export const ALL_APP_MODULES = [
   'Tickets',
   'Knowledge base',
   'Messages',
+  'WhatsApp Panel',
   'Events',
   'Notes',
   'Files',
@@ -139,6 +140,7 @@ export const CLEAN_MODULE_CATEGORIES: Record<string, { label: string; icon: stri
       { key: "Tickets", name: "Tickets", description: "Customer support tickets, SLAs & resolutions" },
       { key: "Knowledge base", name: "Knowledge Base", description: "Help center articles, FAQs & tutorials" },
       { key: "Messages", name: "Messages", description: "Real-time internal and team live messaging" },
+      { key: "WhatsApp Panel", name: "WhatsApp Panel", description: "WhatsApp Business inbox, broadcasts, automations & Supabase CRM" },
       { key: "Events", name: "Events", description: "Shared corporate calendar and milestone reminders" },
       { key: "Notes", name: "Notes", description: "Global announcements and scratchpads" },
       { key: "Files", name: "Files", description: "Cloud documents, attachments & vault" },
@@ -205,7 +207,7 @@ export function normalizeRole(role: string): Role {
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<Role, ModuleName[]> = {
   'Super Admin': [...ALL_APP_MODULES],
-  'Admin': [...ALL_APP_MODULES],
+  'Admin': ALL_APP_MODULES.filter((m) => m !== 'WhatsApp Panel'),
   'Teams': [
     'Dashboard', 'Leads', 'Clients', 'Quotations', 'Estimates',
     'Invoices', 'Payments', 'Ecommerce', 'Digital Marketing', 'Projects',
@@ -230,7 +232,9 @@ export const DEFAULT_ROLE_ACTION_PERMISSIONS: Record<Role, Record<string, Module
   'Admin': (() => {
     const init: Record<string, ModuleActionFlags> = {}
     CONFIGURABLE_MODULES.forEach((m) => {
-      init[m] = { view: true, add: true, edit: true, delete: true, lockUnlock: false }
+      init[m] = m === 'WhatsApp Panel'
+        ? { ...DEFAULT_NO_ACTIONS }
+        : { view: true, add: true, edit: true, delete: true, lockUnlock: false }
     })
     init['Leads'] = { view: true, add: true, edit: true, delete: true, lockUnlock: true }
     return init
@@ -238,6 +242,10 @@ export const DEFAULT_ROLE_ACTION_PERMISSIONS: Record<Role, Record<string, Module
   'Teams': (() => {
     const init: Record<string, ModuleActionFlags> = {}
     CONFIGURABLE_MODULES.forEach((m) => {
+      if (m === 'WhatsApp Panel') {
+        init[m] = { ...DEFAULT_NO_ACTIONS }
+        return
+      }
       const isRestricted = ['Companies', 'Branches', 'Permissions', 'Payroll', 'Settings'].includes(m)
       init[m] = {
         view: !isRestricted,
