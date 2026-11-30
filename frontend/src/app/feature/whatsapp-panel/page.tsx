@@ -25,7 +25,7 @@ export default function WhatsAppPanelPage() {
   const panelUrl =
     process.env.NEXT_PUBLIC_WHATSAPP_PANEL_URL || "/whatsapp-panel/dashboard";
   const [iframeKey, setIframeKey] = React.useState(0);
-  const [showEmbed, setShowEmbed] = React.useState(false);
+  const [showEmbed, setShowEmbed] = React.useState(true);
 
   if (!hasAccess) {
     return (
